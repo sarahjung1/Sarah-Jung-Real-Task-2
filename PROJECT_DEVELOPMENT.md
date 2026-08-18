@@ -129,3 +129,53 @@ Improvements made: I had to ensure that the program was changing the LED state a
 Evaluation: The test was successful as the Green LED turned off and the Yellow LED turned on after 60 seconds of timer clock. I verified during test tuns that the LEDs did not overlap or stay in the wrong state. One challenge was to ensure that the timer conditions did not accidently skip the 60 second transition. The repeated use of delays is not entirely accurate. More accurate functions can be introduced to imporve the program further.
 
 Test Case 3 - Time up State
+
+Input: The internal timer reaches 120 seconds.
+
+Process: The program detects that the timer has reached 120 seconds, turns the Yellow LED off, turns the Red LED on and activates the buzzer continuously. The buzzer continues until the reset button is pressed.
+
+Output: Yellow LED off, Red LED on and continuous buzzer sound.
+
+Improvements made: I changed the output conditions so that the Red LED and buzzer activates when the timer reaches 120 seconds. I also ensured that the buzzer contrinues to stay on rather than only sound short once. The reset button therefore swicthes off the buzzer and begins the next round. 
+
+Evaluation: This test was successful as the Red LED light and constant buzzer were triggered after the completion of 120 seconds of a turn. I then tested for the reset button functionality to ensure that the buzzer stops and the system starts a new turn from the beginning. They key ssue with this test is making sure that the buzzer keeps working continously without affecting other aspects of the program which should detect the reset button. The installation of the button was also simple like the LEDs. All I had to do was connect one wire to a GP Pin and another wire to a GND pin. I also made sure to add a resistor to keep the power from overflowing. 
+
+Test Case 4 - Idle/Off State
+
+Input: User hold the reset button for 3 seconds
+
+Process: The program detects that the button has remained pressed for 3 seconds. It turns all LEDs and the buzzer off and pauses the timer. They system remains paused until the button is pressed again.
+
+Output: Green LED off, Yellow LED off, Red LED off and buzzer off. The timer remains paused.
+
+Improvements made: I have also implemented an additional check to determine the duration of the button press. If the duration of the press is shorter than 3 seconds, then it begins or restarts a turn. Otherwise, it initiates the idle state mode. Additionally, I have implemented the functionality that prevents the timer from counting when the system is paused. One challenge that I had while coding was attempting to get the buzzer working since I did not have any experince with programming it. In order to solve this, I did some research and asked some questions to Ai so that I could learn about how to use the buzzer on the Rasberry Pi Pico. I found out about how to make use of PWN for the buzzer, how frequency changes give rise to tones. Once I had this knowledge, I was able get the buzzer working. 
+
+Evaluation: This test was successful since pressing the button for 3 seconds allowed switching the system to idle state, therefore turning off all outputs. However, I needed to test various lengths of button holding time to ensure that pressing the button for the usual duration would not be mistakenly interpreted as 3 seconds. 
+
+--- 
+## Evaluation 
+
+Peer Evaluation: PMI
+
+Peer Evaluation 1
+
+
+Peer Evaluation 2 
+
+
+
+
+Final Evaluation Questions 
+ Q1) Final Test in Relation to Functional Criteria
+
+ Q2) Final Test in Relation Non-Functional Criteria 
+
+ Q3) Final Performance in Relation to the Identified Need
+
+ Q4) Project in Relation to Project Management
+
+ Q5) Project in Relation to Peer Feedback.
+
+ Q6) Project in Relation to Peer Feedback.
+
+ Q7) Future Improvements you could make to your Final ProductV
