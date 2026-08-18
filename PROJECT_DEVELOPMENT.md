@@ -94,22 +94,38 @@ Flowchart
 ---
 ## Development and Integration
 
- Decomposition
-
-Briefly explain how you broke your program into separate functions/modules and what each function does.
-
- Development
-
-Briefly explain how you created and tested your functions. Mention any important problems you encountered and how you solved them.
-
- Integration
-
-Briefly explain how you combined your functions into the main program and tested that they worked together correctly.
-
-```Python 
-
-#Enter code here
-jfdlafjdlajfaldfjalfja
- ```. 
+ 1st coding draft
 
 
+
+## Testing and Debugging
+
+Test Case
+
+Test Case 1 - Start/Reset Turn
+
+Input : User presses the start/reset button
+
+Process : 
+- Start button : The Rasberry Pi Pico senses the button press, and lets off a beep for 0.5 seconds to signal the start of a turn. The program turns on the Green LED only.
+- Reset button : The Rasberry Pi Pico detects the button press, resets the timer to 0 seconds and starts the turn. The program turns the Green LED on and turns the Yellow and Red LEDs off. The buzzer produces a short 0.5 seccond beep to confirm the button press.
+
+Output: Green LED on, Yellow LED off, Red LED off, and a 0.5 second buzzer beep.
+
+Improvements made: To begin with, I stuggled with connecting the LEDs wiring on the breadboard. This was because I did not understand how the breadboard worked, particularly how the rows and columns were connected. Additionally, I did not know how the GP pins of the Rasberry Pi Pico worked and how to wire the wires, resistors and the LEDs properly. This was sorted out after I searched for information regarding thhe way connections work by watching some Youtube videos. I also managed to locate the diagram that showed how each pin is labled and the locations of the GND pins. This diagram was super helpful during the process of wiring. 
+
+Evaluation : Overall, at the beginning, understanding the LED pins, GND and how the breadboard worked was difficult. The wiring also looked confusing and complicated at first because there were so many different wires, pins and connections. However, after researching and practising with the wiring, I started to understand how everything connected together. In the end, it became wuite simple, easy and fun to work with.
+
+Test Case 2 - Warning State
+
+Input: The internal timer reaches 60 seconds
+
+Process: When the timer reaches 60 seconds, it turns Green LED off and turns the yellow LED on.
+
+Output: Green LED off and Yellow LED on.
+
+Improvements made: I had to ensure that the program was changing the LED state at 60 seconds rather than adter 60 seconds was completed. I modified the timer conditions such that 0-59 seconds activate the green LED and 60-119 seconds activate the yellow LED. The program changed the state of the LED at exactly 60 seconds and not after 60 seconds. I changed the timer condition in such a way LED turns on Green for 0-59 seconds and the Yellow LED for 60-119.
+
+Evaluation: The test was successful as the Green LED turned off and the Yellow LED turned on after 60 seconds of timer clock. I verified during test tuns that the LEDs did not overlap or stay in the wrong state. One challenge was to ensure that the timer conditions did not accidently skip the 60 second transition. The repeated use of delays is not entirely accurate. More accurate functions can be introduced to imporve the program further.
+
+Test Case 3 - Time up State
