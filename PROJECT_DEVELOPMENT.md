@@ -15,18 +15,18 @@ When playing long strategic board games, players can sometimes take too long on 
 **Proposed Soloution**
 
 
-I will design an automated turn timer using Raspberry Pi PICO to keep the game moving fairly. The device will use a button to start and reset the timer, a series of LEDs (green, yellow, and red) to visually show how much time is left, and a buzzer that sounds when a player's turn is completely over.
+I will design an automated turn timer using Raspberry Pi Pico to keep the game moving fairly. The device will use a button to start and reset the timer, a series of LEDs (green, yellow, and red) to visually show how much time is left, and a speaker that buzzes when a player's turn is completely over.
 
 
 ### Identify Key Actions
 
 
 **Microcontroller Actions**
- - Input Detection: The microcontroller detects a physical button press to signal the start or end of a player's turn
- - Event Trigger(Internal): The system resets the interanl timer to zero and begins counting seconds when button is pressed
- - Output(Visual): The microcontroller sends a high signal to the Green LED to turn it on while the timer is between 0 and 59 seconds.
+ - Input Detection: The microcontroller detects a button press to signal the start or end of a player's turn
+ - Event Trigger (Internal): The system resets the internall timer to 0 and begins counting seconds when the button is pressed
+ - Output(Visual): The microcontroller sends a signal to the Green LED to turn it on while the timer is between 0 and 59 seconds.
  - Output(Visual Transition): Exactly at 60 seconds, the microcontroller turns off the Green LED and triggers the yellow LED to turn on as a warning
- - Output(Audio/Visual Alert): At 120 seconds, the microcontroller turns on the Red LED and triggers the buzzer to sound continuosly until the button is pressed again
+ - Output(Audio/Visual Alert): At 120 seconds, the microcontroller turns on the Red LED and triggers the speaker to continously buzz until the button is pressed again
 
 
  ### Functional Requirements
@@ -54,9 +54,9 @@ I will design an automated turn timer using Raspberry Pi PICO to keep the game m
 
 
 ### Non Functional Requirements
-- Response Time: The microcontroller must register a button press and trigger the corresponding LED or buzzer state change within 0.1 seconds so that players do not mistakenly press the button twice
-- Accuracy: The internal timer must track the passing seconds precisely, maintaining a margiin of error of no more than 1 secon dover the full 120 second turn scycle
-- Efficiency: The system code must be optimised to enter a low-power "idle" state when the timer is paused, ensuring that a standard portable battery pack can power the device continuosly for at least a 3 hour game session.
+- Response Time: The microcontroller should be able to detect the pressing of the button and make the LED or buzzer react accordingly in less than 0.1 seconds to prevent the accidental pressing of the button twice.
+- Accuracy: The accuracy of the internal counter should be precise enough in counting the seconds, with an error margin of only 1 second throughout the entire 120 second round.
+- Efficiency: The code should be designed in a way so that it can go into idle state whenever the game is paused so that the Rasberry Pi Pico can last a long game
  
  ---
 
@@ -95,11 +95,6 @@ I will design an automated turn timer using Raspberry Pi PICO to keep the game m
 
 
 ---
-## Development and Integration
-
- 1st coding draft
-
-
 
 ## Testing and Debugging
 
@@ -184,25 +179,26 @@ Improvements made:
 Evaluation: 
 - This test was successful since pressing the button for 3 seconds allowed switching the system to idle state, therefore turning off all outputs. However, I needed to test various lengths of button holding time to ensure that pressing the button for the usual duration would not be mistakenly interpreted as 3 seconds. 
 
-External Support: I used online sources and AI to help me understand how PWN works with a speaker on the Rasberry Pi Pico. I specifically used this support to understand PWM, freq and duty . I then applied this knowledge to my program.
+External Support: I used online sources and AI to help me understand how PWN works with a speaker on the Rasberry Pi Pico. I specifically used this support to understand PWM, freq and duty . I then applied this knowledge to my program. I also got help from my Dad during the coding process whenever I faced difficulty in solving some coding problems. This made me understand the coding process well and helped me make progress in the project. But at the same time, I made efforts on my own to implement, test, and make changes in the code of my project.
 
 --- 
 ## Evaluation 
 
 ### Peer Evaluation: PMI
 
-Peer Evaluation 1
+**Peer Evaluation 1** 
 
-P: I really like how it triggers multiple senses and really grabs the user's attention. It adresses the need effectively as whenever the timer goes off, the users will get a reminder for how long they are taking to make their move. It keeps the game moving at a steady pace.
+Plus 
+ I really like how it triggers multiple senses and really grabs the user's attention. It adresses the need effectively as whenever the timer goes off, the users will get a reminder for how long they are taking to make their move. It keeps the game moving at a steady pace.
 
-M: I would say that this system was a bit hard to navigate around and figure out how it actually worked. It was a bit hard to see the LEDs through all the wires. The sensor was also a bit quiet and was hard to hear.
+Minus
+I would say that this system was a bit hard to navigate around and figure out how it actually worked. It was a bit hard to see the LEDs through all the wires. The sensor was also a bit quiet and was hard to hear.
 
-I: I was intrigued by the different components of this system as Sarah utilised them very well. I really liked the different coloured LED corresponding to the different time limits. Overall, it was a very engaging system.
+Intersting
+I was intrigued by the different components of this system as Sarah utilised them very well. I really liked the different coloured LED corresponding to the different time limits. Overall, it was a very engaging system.
 
 
-
-
-Peer Evaluation 2 
+**Peer Evaluation 2**
 
 
 
@@ -211,7 +207,11 @@ Peer Evaluation 2
  
  **Q1) Final Test in Relation to Functional Criteria**
 
+ I tested my turn timer against all the functional requirements and everything worked perfectly. When I presed the reset button, the interanl timer reset to 0 seconds and the speaker made a quick 0.5 second beep to confirm the start of a new turn. From 0-59 seconds, the Green LED ramaind continuously lit to show normal turn time. Right when the timer reached 60 seconds, the Green LED turned off and the Yellow LED switched on for the warning stage. When the timer reached 120 seconds, the Yellow light turned off, the RED LED turned on, and the speaker plaued a continous low tone until the button was pressed again. Finally, holding the reset button down for more than 3 seconds turned off all the LEDs and the speaker, putting the system into a paused idle state. All of my tests passed and the device met every requirement.
+
  **Q2) Final Test in Relation Non-Functional Criteria**
+
+I also tested the project against all non-functional requirements, and it performed really well. For reponse time, the button reacted almost instantly in under 0.1 seconds, triggering the beep and changing the LEDs immediately so players won't accidently press the button twice. I tested accuracy by timing a full 120 second turn using a stopwatch on my phone and the timer was spot on with less that 1 second of error over the full 2 minutes. Lastly, in order to save on efficiency, the code waits for a short time after switching off the fame to reduce the CPU load. This ensures that the Pico goes into low-power idle mode, ensuring the Pico can run for 3 hours of game play.
 
  **Q3) Final Performance in Relation to the Identified Need**
 
@@ -226,8 +226,9 @@ In my opinion, I think my project management was not excellent but also not poor
 
 
 **Q6) Future Improvements you could make to your Final Product**
+In the future I would implement an LCD screen that would show the actual seconds as they countdown instead of just using the LED lights. I would also include some form of dial or button which would allow the player to adjust the time limit per player according to how the players want for the particular game being played. The player would have the option to set the timer for 30,60, or 90 seconds. 
 
-hfsdjkjdsfsdkhdfk
+
 
 
 
