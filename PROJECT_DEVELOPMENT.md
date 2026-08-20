@@ -184,12 +184,22 @@ Improvements made:
 Evaluation: 
 - This test was successful since pressing the button for 3 seconds allowed switching the system to idle state, therefore turning off all outputs. However, I needed to test various lengths of button holding time to ensure that pressing the button for the usual duration would not be mistakenly interpreted as 3 seconds. 
 
+External Support: I used online sources and AI to help me understand how PWN works with a speaker on the Rasberry Pi Pico. I specifically used this support to understand PWM, freq and duty . I then applied this knowledge to my program.
+
 --- 
 ## Evaluation 
 
 ### Peer Evaluation: PMI
 
 Peer Evaluation 1
+
+P: I really like how it triggers multiple senses and really grabs the user's attention. It adresses the need effectively as whenever the timer goes off, the users will get a reminder for how long they are taking to make their move. It keeps the game moving at a steady pace.
+
+M: I would say that this system was a bit hard to navigate around and figure out how it actually worked. It was a bit hard to see the LEDs through all the wires. The sensor was also a bit quiet and was hard to hear.
+
+I: I was intrigued by the different components of this system as Sarah utilised them very well. I really liked the different coloured LED corresponding to the different time limits. Overall, it was a very engaging system.
+
+
 
 
 Peer Evaluation 2 
@@ -216,3 +226,10 @@ In my opinion, I think my project management was not excellent but also not poor
 
 
 **Q6) Future Improvements you could make to your Final Product**
+
+hfsdjkjdsfsdkhdfk
+
+
+
+
+
