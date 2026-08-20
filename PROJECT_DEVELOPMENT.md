@@ -188,20 +188,32 @@ External Support: I used online sources and AI to help me understand how PWN wor
 
 **Peer Evaluation 1** 
 
-Plus 
+Plus:
+
  I really like how it triggers multiple senses and really grabs the user's attention. It adresses the need effectively as whenever the timer goes off, the users will get a reminder for how long they are taking to make their move. It keeps the game moving at a steady pace.
 
-Minus
+Minus:
+
 I would say that this system was a bit hard to navigate around and figure out how it actually worked. It was a bit hard to see the LEDs through all the wires. The sensor was also a bit quiet and was hard to hear.
 
-Intersting
+Intersting:
+
 I was intrigued by the different components of this system as Sarah utilised them very well. I really liked the different coloured LED corresponding to the different time limits. Overall, it was a very engaging system.
 
 
 **Peer Evaluation 2**
 
-Plus
+Plus:
+
 The project worked well overall. The LEDs, button and speaker were all connected and worked with the code. The timer system was clear and the different LED colours showed the different stages. The speaker also worked well using PWM. The code was organised into subroutines, making it easier to understand.
+
+Minus:
+
+One minus is that the timer and speaker only give limited feedback during the green and yellow stages. During these stages, only the LED changes, while the speaker stays off, so there is no sound to indicate that the timer is getting closer to the end. While this still meets the requirements, having an extra sound or signal during the yellow stage could make the system clearer for the user.
+
+Interesting:
+
+ It was interesting to see how the different hardware components worked together. The button, LEDs and speaker all had different functions, and the code controlled how they responded. I also found the speaker PWM interesting because changing the frequency changed the sound it produced.
 
 
 
@@ -226,6 +238,12 @@ In my opinion, I think my project management was not excellent but also not poor
  
 
 **Q5) Project in Relation to Peer Feedback**
+
+One peer said that the LEDs were difficult to see through the wires and that the speaker was a bit quiet. Another peer said that the system worked well overall but had limited feedback during the green and yellow stages because the speaker stays off. The positive feedback also showed that the different coloured LEDs, button and speaker worked together effectively and helped keep the game moving at a steady pace.
+
+Since my project was already finished, I was unable to make changes based on the feedback. However, the feedback helped me understand what worked well and what could be improved in a future version. For example, I could make the LEDs easier to see and improve the sound feedback during the warning stage. Overall, the peer feedback confirmed that my project met its functional requirements while giving me useful ideas for further development.
+
+
 
 
 **Q6) Future Improvements you could make to your Final Product**
