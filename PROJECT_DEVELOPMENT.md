@@ -200,6 +200,9 @@ I was intrigued by the different components of this system as Sarah utilised the
 
 **Peer Evaluation 2**
 
+Plus
+The project worked well overall. The LEDs, button and speaker were all connected and worked with the code. The timer system was clear and the different LED colours showed the different stages. The speaker also worked well using PWM. The code was organised into subroutines, making it easier to understand.
+
 
 
 
